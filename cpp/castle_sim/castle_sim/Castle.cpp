@@ -22,7 +22,6 @@ void Castle::SpendGold(const Gold& amount) {
     if (amount.GetAmount() > m_gold.GetAmount()) {
         throw InsufficientGoldException{ static_cast<int>(amount.GetAmount()), static_cast<int>(m_gold.GetAmount()) };
     }
-    // Вычитаем (пока просто через создание нового Gold)
     m_gold = Gold{ m_gold.GetAmount() - amount.GetAmount() };
     std::cout << "[Castle] Потрачено: " << amount << " (осталось " << m_gold << ")\n";
 }

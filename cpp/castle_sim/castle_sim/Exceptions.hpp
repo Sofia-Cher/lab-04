@@ -2,7 +2,6 @@
 #include <stdexcept>
 #include <string>
 
-// Казарма переполнена: ошибка времени выполнения.
 class BarracksFullException : public std::runtime_error
 {
 public:
@@ -12,7 +11,6 @@ public:
     {}
 };
 
-// В казне не хватает золота.
 class InsufficientGoldException : public std::runtime_error
 {
 public:

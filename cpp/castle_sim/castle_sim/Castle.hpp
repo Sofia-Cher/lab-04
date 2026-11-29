@@ -14,7 +14,6 @@ public:
     Castle(const std::string& name, long long gold, const std::string& barracksName, int barracksCapacity);
     ~Castle() noexcept;
 
-    // Перегрузка методов (версия с int и версия с Gold)
     void SpendGold(int amount);
     void SpendGold(const Gold& amount);
 
@@ -23,6 +22,5 @@ public:
     Barracks& GetBarracks();
     void PrintStatus() const;
 
-    // Дружественная функция вывода
     friend std::ostream& operator<<(std::ostream& out, const Castle& castle);
 };

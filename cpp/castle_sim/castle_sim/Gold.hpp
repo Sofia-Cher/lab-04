@@ -5,12 +5,10 @@
 class Gold {
 private:
     long long m_amount{ 0 };
-
 public:
     Gold() = default;
     explicit Gold(long long amount) : m_amount(amount) {}
-
-    long long GetAmount() const { return m_amount; } // Добавили, чтобы Castle мог вычитать
+    long long GetAmount() const { return m_amount; }
 
     Gold& operator+=(const Gold& other) {
         m_amount += other.m_amount;
@@ -21,7 +19,6 @@ public:
         left += right;
         return left;
     }
-
     friend Gold operator*(Gold price, int count) {
         price.m_amount *= count;
         return price;

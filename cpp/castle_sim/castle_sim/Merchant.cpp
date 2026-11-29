@@ -24,7 +24,6 @@ void Merchant::Work()
 
 int Merchant::CalculateTax() const
 {
-    // Торговец платит фиксированные 15% от дохода
     return m_income * 15 / 100;
 }
 

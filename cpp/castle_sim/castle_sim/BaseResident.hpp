@@ -1,6 +1,4 @@
 #pragma once
-#pragma once
-
 #include <string>
 #include <iostream>
 
@@ -17,13 +15,14 @@ protected:
 public:
     BaseResident(const std::string& name);
     BaseResident(const BaseResident& other);
-    virtual ~BaseResident();
+    virtual ~BaseResident() noexcept;
 
     virtual std::string GetProfession() const = 0;
     virtual void Work() = 0;
-
     virtual std::string Describe() const;
+
     static int GetTotalResidents();
+    std::string GetKind() const { return "житель"; }
 
     std::string GetName() const { return m_name; }
     int GetHealth() const { return m_health; }

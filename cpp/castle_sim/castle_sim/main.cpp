@@ -10,7 +10,6 @@
 #include <windows.h>
 #endif
 
-// Шаблон функции с концептом
 template <typename T>
 concept Numeric = std::integral<T> || std::floating_point<T>;
 
@@ -28,8 +27,8 @@ int main() {
 
     std::cout << "===== 1. ПЕРЕГРУЗКА ФУНКЦИЙ =====\n";
     Castle castle("Каменный", 1000, "Главная", 2);
-    castle.SpendGold(100);          // Вызов версии с int
-    castle.SpendGold(Gold{ 50 });   // Вызов версии с Gold
+    castle.SpendGold(100);
+    castle.SpendGold(Gold{ 50 });
 
     std::cout << "\n===== 2. ПЕРЕГРУЗКА ОПЕРАТОРОВ =====\n";
     Gold fine{ 10 };
@@ -40,7 +39,7 @@ int main() {
     std::cout << "fine < deposit? " << std::boolalpha << (fine < deposit) << "\n";
 
     std::cout << "\n===== 3. ДРУЖЕСТВЕННЫЕ ФУНКЦИИ =====\n";
-    std::cout << castle << "\n";  // Оператор << для Castle
+    std::cout << castle << "\n";
 
     std::cout << "\n===== 4. ШАБЛОН ФУНКЦИИ =====\n";
     std::cout << "Процент (3 из 12): " << Percent(3, 12) << "%\n";
