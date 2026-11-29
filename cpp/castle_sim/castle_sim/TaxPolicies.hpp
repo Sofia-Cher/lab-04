@@ -1,6 +1,7 @@
 #pragma once
 #include "ITaxPolicy.hpp"
 #include <algorithm>
+#include <string>
 
 // Обычный налог: 20% от дохода.
 class StandardTax : public ITaxPolicy

@@ -14,6 +14,5 @@ public:
     void Work() override;
     std::string Describe() const override;
 
-    // Скрывает (а не переопределяет) BaseResident::GetKind.
     std::string GetKind() const { return "воин"; }
 };

@@ -17,7 +17,6 @@ public:
     Barracks(Barracks&&) noexcept = default;
     Barracks& operator=(Barracks&&) noexcept = default;
 
-    // Бросает std::invalid_argument (пустой указатель) и BarracksFullException (нет мест).
     void Recruit(const std::shared_ptr<BaseResident>& resident);
     void ReportStatus() const;
     int GetSoldierCount() const;

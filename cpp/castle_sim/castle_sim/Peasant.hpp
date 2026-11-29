@@ -3,6 +3,7 @@
 #include "ITaxable.hpp"
 #include "ITaxPolicy.hpp"
 #include <memory>
+#include <string>
 
 class Peasant final : public BaseResident, public ITaxable
 {
@@ -21,6 +22,5 @@ public:
     std::string GetTaxpayerName() const override;
 
     void SetPolicy(std::unique_ptr<ITaxPolicy> policy);
-
     std::string GetKind() const { return "крестьянин"; }
 };

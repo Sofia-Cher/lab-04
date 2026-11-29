@@ -13,15 +13,9 @@ Barracks::~Barracks() noexcept { std::cout << "[Barracks] Казарма " << m_
 
 void Barracks::Recruit(const std::shared_ptr<BaseResident>& resident)
 {
-    // Все проверки — до изменения состояния (строгая гарантия безопасности).
-    if (!resident)
-    {
-        throw std::invalid_argument{ "нельзя зачислить пустого жителя" };
-    }
-    if (static_cast<int>(m_soldiers.size()) >= m_capacity)
-    {
-        throw BarracksFullException{ m_name, m_capacity };
-    }
+    if (!resident) throw std::invalid_argument{ "нельзя зачислить пустого жителя" };
+    if (static_cast<int>(m_soldiers.size()) >= m_capacity) throw BarracksFullException{ m_name, m_capacity };
+
     m_soldiers.push_back(resident);
     std::cout << "[Barracks] " << resident->GetName() << " зачислен в " << m_name << "\n";
 }
