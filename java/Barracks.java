@@ -13,23 +13,11 @@ public class Barracks {
         System.out.println("[Barracks] Построена казарма: " + name + " (вместимость " + capacity + ")");
     }
 
-    // Бросает IllegalArgumentException (null) и BarracksFullException (нет мест).
     public void recruit(BaseResident resident) {
-        if (resident == null) {
-            throw new IllegalArgumentException("нельзя зачислить пустого жителя");
-        }
-        if (soldiers.size() >= capacity) {
-            throw new BarracksFullException(name, capacity);
-        }
+        if (resident == null) throw new IllegalArgumentException("нельзя зачислить пустого жителя");
+        if (soldiers.size() >= capacity) throw new BarracksFullException(name, capacity);
         soldiers.add(resident);
         System.out.println("[Barracks] " + resident.getName() + " зачислен в " + name);
-    }
-
-    public void reportStatus() {
-        System.out.println("=== Казарма " + name + " (" + soldiers.size() + "/" + capacity + ") ===");
-        for (BaseResident r : soldiers) {
-            System.out.println(r.describe());
-        }
     }
 
     public int getSoldierCount() { return soldiers.size(); }
