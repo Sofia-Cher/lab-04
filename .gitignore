@@ -1,6 +1,7 @@
 # C++
 *.vcxproj
 *.vcxproj.filters
+*.vcxproj.user
 *.slnx
 .vs/
 x64/
