@@ -7,17 +7,8 @@ public class Merchant extends BaseResident implements Taxable {
         System.out.println("[Merchant] Торговец " + name + " открыл лавку (доход " + income + ").");
     }
 
-    @Override
-    public String getProfession() { return "Торговец"; }
-
-    @Override
-    public void work() {
-        System.out.println(getName() + " торгует на рынке.");
-    }
-
-    @Override
-    public int calculateTax() { return income * 15 / 100; }
-
-    @Override
-    public String getTaxpayerName() { return getName(); }
+    @Override public String getProfession() { return "Торговец"; }
+    @Override public void work() { System.out.println(getName() + " торгует на рынке."); }
+    @Override public int calculateTax() { return income * 15 / 100; }
+    @Override public String getTaxpayerName() { return getName(); }
 }
