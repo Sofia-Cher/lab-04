@@ -1,8 +1,8 @@
 #pragma once
 #include "BaseResident.hpp"
 #include "ITaxable.hpp"
+#include <string>
 
-// Второй класс, реализующий ITaxable.
 class Merchant : public BaseResident, public ITaxable
 {
 private:

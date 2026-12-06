@@ -1,5 +1,4 @@
 #pragma once
-
 #include <string>
 #include <iostream>
 
@@ -20,11 +19,9 @@ public:
 
     virtual std::string GetProfession() const = 0;
     virtual void Work() = 0;
-
     virtual std::string Describe() const;
-    static int GetTotalResidents();
 
-    // НЕвиртуальный метод: для демонстрации раннего связывания.
+    static int GetTotalResidents();
     std::string GetKind() const { return "житель"; }
 
     std::string GetName() const { return m_name; }
