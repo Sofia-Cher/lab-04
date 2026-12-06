@@ -21,4 +21,4 @@ public:
     void ReportStatus() const;
     int GetSoldierCount() const;
     const std::string& GetName() const;
-};
+};// LR7 

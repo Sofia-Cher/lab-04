@@ -15,4 +15,4 @@ public:
     std::string Describe() const override;
 
     std::string GetKind() const { return "воин"; }
-};
+};// LR7 

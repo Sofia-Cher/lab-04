@@ -31,4 +31,4 @@ void Barracks::ReportStatus() const
 }
 
 int Barracks::GetSoldierCount() const { return static_cast<int>(m_soldiers.size()); }
-const std::string& Barracks::GetName() const { return m_name; }
+const std::string& Barracks::GetName() const { return m_name; }// LR7 

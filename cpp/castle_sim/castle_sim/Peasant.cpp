@@ -26,4 +26,4 @@ void Peasant::SetPolicy(std::unique_ptr<ITaxPolicy> policy)
     if (!policy) throw std::invalid_argument{ "правило налога не может быть пустым" };
     m_policy = std::move(policy);
     std::cout << "[Peasant] " << GetName() << ": новое правило — " << m_policy->GetName() << "\n";
-}
+}// LR7 

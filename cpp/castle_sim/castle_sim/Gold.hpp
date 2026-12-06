@@ -32,4 +32,4 @@ public:
     friend std::ostream& operator<<(std::ostream& out, const Gold& money) {
         return out << money.m_amount << " золотых";
     }
-};
+};// LR7 

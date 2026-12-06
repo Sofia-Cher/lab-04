@@ -15,4 +15,4 @@ void Soldier::Work() { std::cout << GetName() << " тренируется с " <
 std::string Soldier::Describe() const
 {
     return BaseResident::Describe() + " | Профессия: " + GetProfession() + ", Оружие: " + m_weapon;
-}
+}// LR7 

@@ -23,4 +23,4 @@ public:
     void PrintStatus() const;
 
     friend std::ostream& operator<<(std::ostream& out, const Castle& castle);
-};
+};// LR7 

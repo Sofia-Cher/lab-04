@@ -47,4 +47,4 @@ void Castle::PrintStatus() const {
 
 std::ostream& operator<<(std::ostream& out, const Castle& castle) {
     return out << "Замок " << castle.m_name << " | Золото: " << castle.m_gold;
-}
+}// LR7 

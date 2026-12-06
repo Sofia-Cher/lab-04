@@ -30,4 +30,4 @@ int Merchant::CalculateTax() const
 std::string Merchant::GetTaxpayerName() const
 {
     return GetName();
-}
+}// LR7 
