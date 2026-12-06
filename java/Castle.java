@@ -1,43 +1,31 @@
 public class Castle {
     private final String name;
-    private int gold;
+    private Gold gold;
     private final Barracks barracks;
 
-    public Castle(String name, int gold, String barracksName, int capacity) {
+    public Castle(String name, long goldAmount, String barracksName, int capacity) {
         this.name = name;
-        this.gold = gold;
+        this.gold = new Gold(goldAmount);
         this.barracks = new Barracks(barracksName, capacity);
-        System.out.println("[Castle] Основан замок: " + name + " (золото: " + gold + ")");
-    }
-
-    public void collectTaxes(int amount) {
-        if (amount < 0) {
-            throw new IllegalArgumentException("сумма налогов не может быть отрицательной");
-        }
-        gold += amount;
-        System.out.println("[Castle] Собраны налоги: +" + amount + " (итого " + gold + ")");
-    }
-
-    // Работает через интерфейс и не знает конкретных классов плательщиков.
-    public void collectTaxFrom(Taxable payer) {
-        System.out.println("[Castle] Налог с " + payer.getTaxpayerName() + ": " + payer.calculateTax());
-        collectTaxes(payer.calculateTax());
+        System.out.println("[Castle] Основан замок: " + name + " (золото: " + goldAmount + ")");
     }
 
     public void spendGold(int amount) {
-        if (amount < 0) {
-            throw new IllegalArgumentException("нельзя потратить отрицательную сумму");
+        spendGold(new Gold(amount));
+    }
+
+    public void spendGold(Gold amount) {
+        if (amount.getAmount() > gold.getAmount()) {
+            throw new InsufficientGoldException((int) amount.getAmount(), (int) gold.getAmount());
         }
-        if (amount > gold) {
-            throw new InsufficientGoldException(amount, gold);
-        }
-        gold -= amount;
-        System.out.println("[Castle] Потрачено золота: " + amount + " (осталось " + gold + ")");
+        this.gold = new Gold(gold.getAmount() - amount.getAmount());
+        System.out.println("[Castle] Потрачено: " + amount + " (осталось " + gold + ")");
     }
 
     public Barracks getBarracks() { return barracks; }
 
-    public void printStatus() {
-        System.out.println("Замок " + name + " | Золото: " + gold + " | Бойцов: " + barracks.getSoldierCount());
+    @Override
+    public String toString() {
+        return "Замок " + name + " | Золото: " + gold;
     }
 }
