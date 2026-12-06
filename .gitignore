@@ -1,0 +1,14 @@
+# C++
+*.vcxproj
+*.vcxproj.filters
+*.vcxproj.user
+*.slnx
+*.vcxproj.user
+.vs/
+x64/
+Debug/
+Release/
+
+# Java
+*.class
+out/*.vcxproj.user 
