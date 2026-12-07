@@ -17,3 +17,4 @@ public class Soldier extends BaseResident implements Comparable<Soldier> {
         return getName().compareTo(other.getName());
     }
 }
+// LR7 

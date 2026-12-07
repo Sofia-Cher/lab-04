@@ -4,3 +4,4 @@ public class InsufficientGoldException extends RuntimeException {
         super("недостаточно золота: нужно " + requested + ", есть " + available);
     }
 }
+// LR7 
