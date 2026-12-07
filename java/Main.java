@@ -33,3 +33,4 @@ public class Main {
         soldiers.printAll();
     }
 }
+// LR7 

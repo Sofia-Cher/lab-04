@@ -19,3 +19,4 @@ public final class Peasant extends BaseResident implements Taxable {
         System.out.println("[Peasant] " + getName() + ": новое правило - " + policy.getName());
     }
 }
+// LR7 

@@ -8,4 +8,4 @@ public class Gold {
     
     @Override
     public String toString() { return amount + " золотых"; }
-}
+}// LR7 
