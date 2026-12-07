@@ -1,36 +1,72 @@
+import java.util.*;
+import java.util.stream.Collectors;
+
 public class Main {
-    public static <T extends Number> double percent(T part, T whole) {
-        return 100.0 * part.doubleValue() / whole.doubleValue();
+    sealed interface Order permits Defend, Patrol, Rest {}
+    record Defend(String wallSection) implements Order {}
+    record Patrol(int days) implements Order {}
+    record Rest(int hours) implements Order {}
+
+    static void giveOrder(Order order, String soldierName) {
+        switch (order) {
+            case Defend d -> System.out.println("[Приказ] " + soldierName + " защищает " + d.wallSection() + ".");
+            case Patrol p -> System.out.println("[Приказ] " + soldierName + " патрулирует " + p.days() + " дней.");
+            case Rest r -> System.out.println("[Приказ] " + soldierName + " отдыхает " + r.hours() + " часов.");
+        }
     }
 
     public static void main(String[] args) {
-        System.out.println("===== 1. АБСТРАКТНЫЙ КЛАСС И НАСЛЕДНИКИ =====");
-        Soldier soldier = new Soldier("Иван", "Меч");
-        Castle castle = new Castle("Каменный", 1000, "Главная", 2);
+        System.out.println("===== 1. КОЛЛЕКЦИИ И АЛГОРИТМЫ (LIST) =====");
+        List<Soldier> army = new ArrayList<>();
+        army.add(new Soldier("Иван", "Меч"));
+        army.add(new Soldier("Петр", "Копье"));
+        army.add(new Soldier("Алексей", "Лук"));
 
-        System.out.println("\n===== 2. ПЕРЕГРУЗКА МЕТОДОВ (ЛР6) =====");
-        castle.spendGold(100);
-        castle.spendGold(new Gold(50));
+        List<Soldier> sortedArmy = army.stream()
+                .sorted(Comparator.comparing(BaseResident::getName))
+                .toList();
 
-        System.out.println("\n===== 3. ПЕРЕГРУЗКА (Аналог через методы) =====");
-        Gold fine = new Gold(10);
-        Gold deposit = new Gold(250);
-        Gold total = fine.times(12).plus(deposit);
-        System.out.println("Штраф: " + fine + ", Залог: " + deposit);
-        System.out.println("Итого: " + total);
+        System.out.println("Армия отсортирована по имени:");
+        sortedArmy.forEach(s -> System.out.println(s.getName() + " (" + s.getKind() + ")"));
 
-        System.out.println("\n===== 4. ДРУЖЕСТВЕННЫЕ ФУНКЦИИ (toString) =====");
-        System.out.println(castle);
+        System.out.println("\n===== 2. СЛОВАРЬ (РЕЕСТР НАСЕЛЕНИЯ) =====");
+        Map<String, Integer> population = new HashMap<>();
+        population.put("Крестьяне", 50);
+        population.put("Воины", 30);
+        population.put("Торговцы", 15);
+        population.merge("Воины", 1, Integer::sum);
 
-        System.out.println("\n===== 5. ШАБЛОН ФУНКЦИИ (Generics) =====");
-        System.out.println("Процент (3 из 12): " + percent(3, 12) + "%");
+        for (Map.Entry<String, Integer> entry : population.entrySet()) {
+            System.out.println(entry.getKey() + ": " + entry.getValue() + " чел.");
+        }
 
-        System.out.println("\n===== 6. ШАБЛОН КЛАССА (Generics) =====");
-        Storage<Soldier> soldiers = new Storage<>();
-        soldiers.add(new Soldier("Иван", "Меч"));
-        soldiers.add(new Soldier("Петр", "Копье"));
-        System.out.println("Солдат в хранилище: " + soldiers.size());
-        soldiers.printAll();
+        System.out.println("\n===== 3. СПИСОК (ОЧЕРЕДЬ НА ЛЕЧЕНИЕ) =====");
+        LinkedList<String> healingQueue = new LinkedList<>();
+        healingQueue.add("Петр");
+        healingQueue.add("Алексей");
+        healingQueue.addLast("Иван");
+
+        System.out.println("Очередь к лекарю: " + String.join(" ", healingQueue));
+        healingQueue.removeFirst();
+        System.out.println("После лечения: " + String.join(" ", healingQueue));
+
+        System.out.println("\n===== 4. ЛЯМБДЫ И ПОИСК =====");
+        Optional<Soldier> found = army.stream()
+                .filter(s -> s.getName().equals("Алексей"))
+                .findFirst();
+        found.ifPresent(s -> System.out.println("Найден воин для спецзадания: " + s.getName()));
+
+        System.out.println("\n===== 5. ПРИКАЗЫ (sealed interface) =====");
+        giveOrder(new Defend("Северная стена"), "Иван");
+        giveOrder(new Patrol(3), "Петр");
+        giveOrder(new Rest(8), "Алексей");
+
+        System.out.println("\n===== 6. ПОЛИТИКА ЗАМКА (аналог std::function) =====");
+        Runnable dailyPolicy;
+        dailyPolicy = () -> System.out.println("[Политика] Мирный день в замке.");
+        dailyPolicy.run();
+
+        dailyPolicy = () -> System.out.println("[Политика] Военный совет: готовимся к осаде!");
+        dailyPolicy.run();
     }
 }
-// LR7 
