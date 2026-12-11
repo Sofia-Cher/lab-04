@@ -31,4 +31,4 @@ public:
     void TakeDamage(int damage);
     void Eat(int food);
     bool ConsumeFood(int foodPerTurn);
-};// LR7 
+};

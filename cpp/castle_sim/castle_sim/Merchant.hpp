@@ -17,4 +17,4 @@ public:
 
     int CalculateTax() const override;
     std::string GetTaxpayerName() const override;
-};// LR7 
+};

@@ -29,3 +29,4 @@ public class Castle {
         return "Замок " + name + " | Золото: " + gold;
     }
 }
+// LR7 

@@ -22,3 +22,4 @@ public class Barracks {
 
     public int getSoldierCount() { return soldiers.size(); }
 }
+// LR7 

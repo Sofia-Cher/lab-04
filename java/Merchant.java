@@ -12,3 +12,4 @@ public class Merchant extends BaseResident implements Taxable {
     @Override public int calculateTax() { return income * 15 / 100; }
     @Override public String getTaxpayerName() { return getName(); }
 }
+// LR7 

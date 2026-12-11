@@ -18,4 +18,4 @@ public:
         : std::runtime_error{ "недостаточно золота: нужно " + std::to_string(requested)
                               + ", есть " + std::to_string(available) }
     {}
-};// LR7 
+};
