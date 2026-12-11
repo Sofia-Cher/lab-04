@@ -18,8 +18,6 @@
 #include <numeric>
 
 #ifdef _WIN32
-// NOMINMAX обязательно ДО windows.h: иначе windows.h определяет макросы
-// min и max, которые ломают std::min(...) и std::max(...) из <algorithm>.
 #define NOMINMAX
 #include <windows.h>
 #endif
@@ -61,9 +59,6 @@ Gold TotalFines(std::span<const Gold> fines) {
 // ==========================================
 // 3. Класс с std::function в поле и захватом [this]
 // ==========================================
-// В ЛР 5 поведение налога задавалось интерфейсом ITaxPolicy + классами
-// StandardTax/ReducedTax. Если правило — одна функция, его можно хранить
-// в std::function прямо в поле, а задавать лямбдой.
 class TaxCollector {
 private:
     std::string m_label;
