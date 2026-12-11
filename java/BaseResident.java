@@ -19,3 +19,4 @@ public abstract class BaseResident {
     public static int getTotalResidents() { return totalResidents; }
     public String getName() { return name; }
 }
+// LR7 

@@ -47,4 +47,4 @@ bool BaseResident::ConsumeFood(int foodPerTurn)
     if (foodPerTurn <= 0) return false;
     if (m_satiety >= foodPerTurn) { m_satiety -= foodPerTurn; return true; }
     m_satiety = 0; TakeDamage(10); return false;
-}
+}// LR7 

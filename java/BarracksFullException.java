@@ -3,3 +3,4 @@ public class BarracksFullException extends RuntimeException {
         super("казарма " + name + " переполнена (вместимость " + capacity + ")");
     }
 }
+// LR7 

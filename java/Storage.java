@@ -9,4 +9,4 @@ public class Storage<T extends BaseResident> {
     public void printAll() {
         for (T item : items) System.out.println(item.describe());
     }
-}
+}// LR7 

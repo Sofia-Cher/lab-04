@@ -3,3 +3,4 @@ public class RoyalLog implements AutoCloseable {
     public void write(String msg) { System.out.println("[Журнал] " + msg); }
     @Override public void close() { System.out.println("[Журнал] закрыт"); }
 }
+// LR7 

@@ -23,4 +23,4 @@ public:
 
     void SetPolicy(std::unique_ptr<ITaxPolicy> policy);
     std::string GetKind() const { return "крестьянин"; }
-};
+};// LR7 
