@@ -1,0 +1,94 @@
+<mxfile host="app.diagrams.net" modified="2026-12-11T00:00:00.000Z" agent="Z.ai" version="22.0.0" type="device">
+  <diagram name="Use Case" id="use_case">
+    <mxGraphModel dx="1422" dy="757" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="boundary" value="Симулятор средневекового замка" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#1F2937;fontSize=16;fontStyle=1;verticalAlign=top;align=left;spacingLeft=10;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="300" y="40" width="760" height="720" as="geometry"/>
+        </mxCell>
+        <mxCell id="actor" value="Игрок" style="shape=umlActor;verticalLabelPosition=bottom;labelBackgroundColor=#FAFAF7;verticalAlign=top;html=1;outlineConnect=0;fontSize=14;fontStyle=1;strokeColor=#1F2937;fillColor=#FAFAF7;" vertex="1" parent="1">
+          <mxGeometry x="160" y="380" width="40" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="uc1" value="1. Построить здание" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#3B82F6;fontSize=12;align=center;" vertex="1" parent="1">
+          <mxGeometry x="470" y="110" width="200" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="uc2" value="2. Нанять воинов" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#3B82F6;fontSize=12;align=center;" vertex="1" parent="1">
+          <mxGeometry x="470" y="190" width="200" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="uc3" value="3. Нанять героя" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#3B82F6;fontSize=12;align=center;" vertex="1" parent="1">
+          <mxGeometry x="470" y="270" width="200" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="uc4" value="4. Изменить налог" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#3B82F6;fontSize=12;align=center;" vertex="1" parent="1">
+          <mxGeometry x="470" y="350" width="200" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="uc5" value="5. Вести дипломатию" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#3B82F6;fontSize=12;align=center;" vertex="1" parent="1">
+          <mxGeometry x="470" y="430" width="200" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="uc6" value="6. Повысить уровень замка" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#3B82F6;fontSize=12;align=center;" vertex="1" parent="1">
+          <mxGeometry x="460" y="510" width="200" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="uc7" value="7. Закончить ход" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#3B82F6;fontSize=12;align=center;" vertex="1" parent="1">
+          <mxGeometry x="470" y="590" width="200" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="uc8" value="8. Прочитать летопись" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#3B82F6;fontSize=12;align=center;" vertex="1" parent="1">
+          <mxGeometry x="470" y="670" width="200" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="uc_log" value="&lt;i&gt;(включаемый)&lt;/i&gt;&lt;br&gt;Записать в летопись" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFF7ED;strokeColor=#C2410C;fontSize=12;align=center;" vertex="1" parent="1">
+          <mxGeometry x="770" y="340" width="220" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="uc_battle" value="&lt;i&gt;(расширяющий)&lt;/i&gt;&lt;br&gt;9. Провести бой" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F0FDF4;strokeColor=#047857;fontSize=12;align=center;" vertex="1" parent="1">
+          <mxGeometry x="770" y="590" width="220" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="a_uc1" style="endArrow=none;html=1;strokeColor=#1F2937;strokeWidth=1.2;" edge="1" parent="1" source="actor" target="uc1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a_uc2" style="endArrow=none;html=1;strokeColor=#1F2937;strokeWidth=1.2;" edge="1" parent="1" source="actor" target="uc2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a_uc3" style="endArrow=none;html=1;strokeColor=#1F2937;strokeWidth=1.2;" edge="1" parent="1" source="actor" target="uc3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a_uc4" style="endArrow=none;html=1;strokeColor=#1F2937;strokeWidth=1.2;" edge="1" parent="1" source="actor" target="uc4">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a_uc5" style="endArrow=none;html=1;strokeColor=#1F2937;strokeWidth=1.2;" edge="1" parent="1" source="actor" target="uc5">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a_uc6" style="endArrow=none;html=1;strokeColor=#1F2937;strokeWidth=1.2;" edge="1" parent="1" source="actor" target="uc6">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a_uc7" style="endArrow=none;html=1;strokeColor=#1F2937;strokeWidth=1.2;" edge="1" parent="1" source="actor" target="uc7">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a_uc8" style="endArrow=none;html=1;strokeColor=#1F2937;strokeWidth=1.2;" edge="1" parent="1" source="actor" target="uc8">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="inc_uc1" value="«include»" style="endArrow=open;dashed=1;html=1;strokeColor=#6B7280;strokeWidth=1.2;fontSize=10;fontStyle=2;fontColor=#6B7280;" edge="1" parent="1" source="uc1" target="uc_log">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="inc_uc2" value="«include»" style="endArrow=open;dashed=1;html=1;strokeColor=#6B7280;strokeWidth=1.2;fontSize=10;fontStyle=2;fontColor=#6B7280;" edge="1" parent="1" source="uc2" target="uc_log">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="inc_uc5" value="«include»" style="endArrow=open;dashed=1;html=1;strokeColor=#6B7280;strokeWidth=1.2;fontSize=10;fontStyle=2;fontColor=#6B7280;" edge="1" parent="1" source="uc5" target="uc_log">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="inc_uc6" value="«include»" style="endArrow=open;dashed=1;html=1;strokeColor=#6B7280;strokeWidth=1.2;fontSize=10;fontStyle=2;fontColor=#6B7280;" edge="1" parent="1" source="uc6" target="uc_log">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="ext_battle" value="«extend»" style="endArrow=open;dashed=1;html=1;strokeColor=#6B7280;strokeWidth=1.2;fontSize=10;fontStyle=2;fontColor=#6B7280;" edge="1" parent="1" source="uc_battle" target="uc7">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="note_ext" value="condition:&lt;br&gt;{команда боя или&lt;br&gt;событие набега}" style="shape=note;whiteSpace=wrap;html=1;fillColor=#FEFCE8;strokeColor=#6B7280;fontSize=10;align=center;size=14;" vertex="1" parent="1">
+          <mxGeometry x="680" y="640" width="160" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="note_link" style="endArrow=none;dashed=1;html=1;strokeColor=#6B7280;" edge="1" parent="1" source="ext_battle" target="note_ext">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend" value="&lt;b&gt;Легенда:&lt;/b&gt;&lt;br&gt;——— ассоциация (актёр — вариант использования)&lt;br&gt;- - -&amp;gt; «include» / «extend» (пунктир, открытая стрелка)&lt;br&gt;○ овал — вариант использования" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#6B7280;fontSize=10;align=left;spacingLeft=8;spacingTop=6;" vertex="1" parent="1">
+          <mxGeometry x="20" y="670" width="250" height="100" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

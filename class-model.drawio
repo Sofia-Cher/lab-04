@@ -1,0 +1,100 @@
+<mxfile host="app.diagrams.net" modified="2026-12-11T00:00:00.000Z" agent="Z.ai" version="22.0.0" type="device">
+  <diagram name="Class Model" id="class_model">
+    <mxGraphModel dx="1422" dy="757" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="title" value="Диаграмма классов — Симулятор средневекового замка" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=16;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="400" y="10" width="600" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="game" value="&lt;b&gt;Game&lt;/b&gt;&lt;hr size=&quot;1&quot;&gt;- m_castle : Castle&lt;hr size=&quot;1&quot;&gt;+ Run() : void&lt;br&gt;+ PlayerTurn() : bool&lt;br&gt;+ BuildMenu() : void&lt;br&gt;+ DiplomacyMenu() : void" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1F2937;align=left;spacingLeft=6;spacingTop=4;fontSize=11;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="40" y="60" width="220" height="130" as="geometry"/>
+        </mxCell>
+        <mxCell id="castle" value="&lt;b&gt;Castle&lt;/b&gt;&lt;hr size=&quot;1&quot;&gt;- m_name : string&lt;br&gt;- m_resources : Resources&lt;br&gt;- m_taxRate : int {0 ≤ tax ≤ 50}&lt;br&gt;- m_level : int {level ∈ [1, 5]}&lt;br&gt;- m_mood : int {mood ∈ [0, 100]}&lt;br&gt;- m_buildings : vector&lt;unique_ptr&lt;BaseBuilding&gt;&gt;&lt;br&gt;- m_groups : vector&lt;unique_ptr&lt;BaseGroup&gt;&gt;&lt;br&gt;- m_heroes : vector&lt;shared_ptr&lt;Hero&gt;&gt;&lt;br&gt;- m_lords : vector&lt;shared_ptr&lt;Lord&gt;&gt;&lt;br&gt;- m_alliances : vector&lt;weak_ptr&lt;Lord&gt;&gt;&lt;hr size=&quot;1&quot;&gt;+ EndTurn() : void&lt;br&gt;+ Build(k : BuildingKind) : void&lt;br&gt;+ HireSoldiers(n : int) : void&lt;br&gt;+ HireHero(k : HeroKind) : void&lt;br&gt;+ ProposeAlliance(idx) : void&lt;br&gt;+ LevelUp() : void" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1F2937;align=left;spacingLeft=6;spacingTop=4;fontSize=11;verticalAlign=top;fillColor=#EFF6FF;strokeColor=#1F2937;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="480" y="60" width="320" height="280" as="geometry"/>
+        </mxCell>
+        <mxCell id="reputation" value="&lt;b&gt;Reputation&lt;/b&gt;&lt;hr size=&quot;1&quot;&gt;- m_value : int {[-100, 100]}&lt;br&gt;- m_title : Title&lt;hr size=&quot;1&quot;&gt;+ Change(delta : int) : void&lt;br&gt;+ DiplomacyBonus() : int" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1F2937;align=left;spacingLeft=6;spacingTop=4;fontSize=11;verticalAlign=top;fillColor=#EFF6FF;" vertex="1" parent="1">
+          <mxGeometry x="1050" y="60" width="220" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="iupgradable" value="«interface»&lt;br&gt;&lt;b&gt;&lt;i&gt;IUpgradable&lt;/i&gt;&lt;/b&gt;&lt;hr size=&quot;1&quot;&gt;+ UpgradeCost() : Resources&lt;br&gt;+ CanUpgrade() : bool&lt;br&gt;+ Upgrade() : void" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F5F3FF;strokeColor=#1F2937;align=left;spacingLeft=6;spacingTop=4;fontSize=11;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="40" y="280" width="220" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="base_building" value="«abstract»&lt;br&gt;&lt;b&gt;&lt;i&gt;BaseBuilding&lt;/i&gt;&lt;/b&gt;&lt;hr size=&quot;1&quot;&gt;# m_name : string&lt;br&gt;# m_level : int&lt;hr size=&quot;1&quot;&gt;&lt;i&gt;+ OnTurn(ctx : TurnContext&amp;) : void&lt;/i&gt;&lt;br&gt;&lt;i&gt;+ Describe() : string&lt;/i&gt;&lt;br&gt;+ GetName() : string&lt;br&gt;+ GetLevel() : int" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF7ED;strokeColor=#1F2937;align=left;spacingLeft=6;spacingTop=4;fontSize=11;verticalAlign=top;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="480" y="380" width="320" height="160" as="geometry"/>
+        </mxCell>
+        <mxCell id="farm" value="&lt;b&gt;Farm&lt;/b&gt;&lt;hr size=&quot;1&quot;&gt;- m_foodPercent : int&lt;hr size=&quot;1&quot;&gt;+ OnTurn(ctx) : void&lt;br&gt;+ Describe() : string" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1F2937;align=left;spacingLeft=6;spacingTop=4;fontSize=11;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="340" y="590" width="200" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="barracks" value="&lt;b&gt;Barracks&lt;/b&gt;&lt;hr size=&quot;1&quot;&gt;+ HIRE_COST : int = 15&lt;hr size=&quot;1&quot;&gt;+ OnTurn(ctx) : void&lt;br&gt;+ Capacity() : int" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1F2937;align=left;spacingLeft=6;spacingTop=4;fontSize=11;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="570" y="590" width="200" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="base_group" value="«abstract»&lt;br&gt;&lt;b&gt;&lt;i&gt;BaseGroup&lt;/i&gt;&lt;/b&gt;&lt;hr size=&quot;1&quot;&gt;- m_name : string&lt;br&gt;- m_count : int&lt;hr size=&quot;1&quot;&gt;&lt;i&gt;+ Produce(ctx) : void&lt;/i&gt;&lt;br&gt;+ Consume(ctx) : void&lt;br&gt;&lt;i&gt;+ Grow(ctx) : void&lt;/i&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF7ED;strokeColor=#1F2937;align=left;spacingLeft=6;spacingTop=4;fontSize=11;verticalAlign=top;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="880" y="380" width="280" height="160" as="geometry"/>
+        </mxCell>
+        <mxCell id="peasants" value="&lt;b&gt;Peasants&lt;/b&gt;&lt;hr size=&quot;1&quot;&gt;&lt;hr size=&quot;1&quot;&gt;+ Produce(ctx) : void&lt;br&gt;+ Grow(ctx) : void" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1F2937;align=left;spacingLeft=6;spacingTop=4;fontSize=11;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="830" y="590" width="180" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="soldiers" value="&lt;b&gt;Soldiers&lt;/b&gt;&lt;hr size=&quot;1&quot;&gt;+ SALARY : int = 2&lt;hr size=&quot;1&quot;&gt;+ Produce(ctx) : void&lt;br&gt;+ FoodPerPerson() : int" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1F2937;align=left;spacingLeft=6;spacingTop=4;fontSize=11;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="1050" y="590" width="180" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="hero" value="&lt;b&gt;Hero&lt;/b&gt;&lt;hr size=&quot;1&quot;&gt;- m_kind : HeroKind&lt;br&gt;- m_name : string&lt;hr size=&quot;1&quot;&gt;+ Kind() : HeroKind&lt;br&gt;+ LevelUp() : void&lt;br&gt;+ Describe() : string" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1F2937;align=left;spacingLeft=6;spacingTop=4;fontSize=11;verticalAlign=top;fillColor=#F0FDF4;" vertex="1" parent="1">
+          <mxGeometry x="40" y="730" width="220" height="130" as="geometry"/>
+        </mxCell>
+        <mxCell id="lord" value="&lt;b&gt;Lord&lt;/b&gt;&lt;hr size=&quot;1&quot;&gt;- m_name : string&lt;br&gt;- m_strength : int&lt;br&gt;- m_attitude : int&lt;br&gt;- m_relation : Relation&lt;hr size=&quot;1&quot;&gt;+ ChangeAttitude(d) : void&lt;br&gt;+ SetRelation(r) : void&lt;br&gt;+ Destroy() : void" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1F2937;align=left;spacingLeft=6;spacingTop=4;fontSize=11;verticalAlign=top;fillColor=#F0FDF4;" vertex="1" parent="1">
+          <mxGeometry x="320" y="730" width="240" height="150" as="geometry"/>
+        </mxCell>
+        <mxCell id="event" value="«abstract» &lt;i&gt;(план. шаг 3)&lt;/i&gt;&lt;br&gt;&lt;b&gt;&lt;i&gt;Event&lt;/i&gt;&lt;/b&gt;&lt;hr size=&quot;1&quot;&gt;- m_title : string&lt;hr size=&quot;1&quot;&gt;&lt;i&gt;+ Apply(c : Castle&amp;) : void&lt;/i&gt;&lt;br&gt;&lt;i&gt;+ Choices() : vector&lt;Choice&gt;&lt;/i&gt;&lt;br&gt;+ Resolve(idx) : void" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FEFCE8;strokeColor=#1F2937;align=left;spacingLeft=6;spacingTop=4;fontSize=11;verticalAlign=top;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="620" y="730" width="220" height="150" as="geometry"/>
+        </mxCell>
+        <mxCell id="battle" value="&lt;i&gt;(план. шаг 4)&lt;/i&gt;&lt;br&gt;&lt;b&gt;Battle&lt;/b&gt;&lt;hr size=&quot;1&quot;&gt;- m_units : Unit*[M×N]&lt;hr size=&quot;1&quot;&gt;+ Run(c : Castle&amp;) : Outcome&lt;br&gt;+ SetTactic(t) : void&lt;br&gt;+ NextRound() : RoundResult" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FEFCE8;strokeColor=#1F2937;align=left;spacingLeft=6;spacingTop=4;fontSize=11;verticalAlign=top;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="900" y="730" width="240" height="150" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_game_castle" value="1    1" style="startArrow=diamond;startFill=1;endArrow=none;html=1;strokeColor=#1F2937;strokeWidth=1.3;fontSize=10;fontColor=#6B7280;" edge="1" parent="1" source="game" target="castle">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_castle_rep" value="1    1" style="endArrow=diamond;endFill=1;startArrow=none;html=1;strokeColor=#1F2937;strokeWidth=1.3;fontSize=10;fontColor=#6B7280;" edge="1" parent="1" source="castle" target="reputation">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_castle_bld" value="1    1..*  владеет" style="endArrow=diamond;endFill=1;startArrow=none;html=1;strokeColor=#1F2937;strokeWidth=1.3;fontSize=10;fontColor=#6B7280;" edge="1" parent="1" source="castle" target="base_building">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_castle_grp" value="1    1..*" style="endArrow=diamond;endFill=1;startArrow=none;html=1;strokeColor=#1F2937;strokeWidth=1.3;fontSize=10;fontColor=#6B7280;" edge="1" parent="1" source="castle" target="base_group">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_realize" style="endArrow=block;endFill=0;dashed=1;html=1;strokeColor=#1F2937;strokeWidth=1.3;" edge="1" parent="1" source="base_building" target="iupgradable">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_farm_ext" style="endArrow=block;endFill=0;html=1;strokeColor=#1F2937;strokeWidth=1.3;" edge="1" parent="1" source="farm" target="base_building">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_bar_ext" style="endArrow=block;endFill=0;html=1;strokeColor=#1F2937;strokeWidth=1.3;" edge="1" parent="1" source="barracks" target="base_building">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_peas_ext" style="endArrow=block;endFill=0;html=1;strokeColor=#1F2937;strokeWidth=1.3;" edge="1" parent="1" source="peasants" target="base_group">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_sld_ext" style="endArrow=block;endFill=0;html=1;strokeColor=#1F2937;strokeWidth=1.3;" edge="1" parent="1" source="soldiers" target="base_group">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_castle_hero" value="0..* shared_ptr    1" style="endArrow=diamond;endFill=0;startArrow=none;html=1;strokeColor=#1F2937;strokeWidth=1.3;fontSize=10;fontColor=#6B7280;" edge="1" parent="1" source="castle" target="hero">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_castle_lord" value="0..*    1" style="endArrow=diamond;endFill=0;startArrow=none;html=1;strokeColor=#1F2937;strokeWidth=1.3;fontSize=10;fontColor=#6B7280;" edge="1" parent="1" source="castle" target="lord">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_castle_lord_weak" value="0..* weak_ptr (альянсы)" style="endArrow=open;dashed=1;html=1;strokeColor=#6B7280;strokeWidth=1.2;fontSize=10;fontColor=#6B7280;fontStyle=2;" edge="1" parent="1" source="castle" target="lord">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_battle_hero" value="0..*    0..*" style="endArrow=diamond;endFill=0;startArrow=none;html=1;strokeColor=#1F2937;strokeWidth=1.2;fontSize=10;fontColor=#6B7280;" edge="1" parent="1" source="battle" target="hero">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_event_dep" value="«use»" style="endArrow=open;dashed=1;html=1;strokeColor=#6B7280;strokeWidth=1.2;fontSize=10;fontColor=#6B7280;fontStyle=2;" edge="1" parent="1" source="event" target="castle">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_battle_dep" style="endArrow=open;dashed=1;html=1;strokeColor=#6B7280;strokeWidth=1.2;" edge="1" parent="1" source="battle" target="castle">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
